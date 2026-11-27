@@ -1037,6 +1037,29 @@ that asked ("The app as it starts").
   that authorized Git commands and was not followed — the agent asked
   all the same (#51641, the desktop app 26.1002); a commenter there:
   the file instructs the model and grants nothing.
+- **Added 2026-11-27 — the tool's own prompt for on-request approvals**
+  (`codex-rs/prompts/templates/permissions/approval_policy/on_request.md`,
+  main branch; read through a summarising fetch, nothing tried; whether
+  this template is the one behind the app's Ask for approval was not
+  established). For a command that "fails because of sandboxing or with
+  a likely sandbox-related network error" it tells the model to run it
+  again with `require_escalated`: for the network the request follows a
+  failure, and nothing says to ask first because a command needs the
+  network. Its cases for asking before a first try: a command that
+  writes to a directory that requires it, a GUI app, a destructive
+  action the user did not ask for; `.git` is not named. It says nothing
+  of what to tell the user after a failure or an approved second run.
+  It lets the model suggest a `prefix_rule` with the request, which the
+  user may keep for later sessions.
+- **Seen 2026-11-27, by a chat's own report as its user relayed it**
+  (macOS 27.2.1, Codex CLI 0.171.0-alpha.13.2; the permission choice
+  not looked at): at a vault's start `git pull --rebase` stopped on
+  `.git/FETCH_HEAD` inside the sandbox and `gh api` could not connect;
+  both passed by approval — the first account here of `--rebase` under
+  the sandbox. The chat told its user of the stop before asking, and
+  again in its answer with the tool's version and the platform: the
+  vault's own instruction file told a session to report what it finds
+  about its tool, and the tool's prompt asks for no such report.
 
 ## From a research report made for this guide (2026-11-09)
 
