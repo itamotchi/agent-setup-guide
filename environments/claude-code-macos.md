@@ -272,6 +272,18 @@ Read 2026-11-20 unless marked.
   (tried 2026-11-20: a session started from one that had `~/.claude`
   added could read it). A check meant to run without an added folder is
   opened by the user, fresh.
+- **Asking another knowledge base.** Until the user adds its folder, a
+  subagent can read nothing there, as the session cannot: a session
+  that followed the rules line as it then stood ("a subagent is started
+  on it, limited to reading") started an Explore-type subagent whose
+  first command, a sandboxed `ls` of the other folder, was refused by
+  the OS (2026-12-04, that session's report; by its user, the same in
+  every session). On an added folder, a subagent given leave to search
+  by command raised three permission prompts, and two briefs that used
+  the Read tool alone on a named file raised none (seen 2026-11-18;
+  the commands not seen). The template's line since 2026-12-04: the
+  user is asked for the folder first, and the subagent uses the Read
+  tool alone. Not yet seen: a new session under the changed line.
 - **Looking at a web page.** A sandboxed `curl` needs its host named and
   approved for that command. Tried 2026-11-19, in Auto: two `curl`
   status checks raised permission prompts, and after the user's yes
