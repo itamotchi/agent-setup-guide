@@ -575,10 +575,9 @@ repository that exists before its lines is open until they are written.
    -prune`) against what the user's harness protects, where the tool
    protects each by its path; and one write to Git's `config` in the
    new repository refused, with its message. Lines added to the
-   harness are recorded with their reason and the date where the user
-   keeps the harness's record (`guide.md` § 4, "Later"); where a
-   session on the vault cannot write there, the agent gives the entry
-   and the user adds it.
+   harness are recorded with their reason and the date in the
+   harness's record, by an agent in a session that can write there
+   (`guide.md` § 4, "Later", step 6).
 7. **Moving, renaming, removing.** Where a tool protects a repository
    by its path, the new lines come first when it moves or is renamed. A
    harness may also keep the agent from moving or removing the folders

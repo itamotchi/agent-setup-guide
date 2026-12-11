@@ -615,7 +615,13 @@ them.
    apply, read back.
 5. **Check** that what arose is answered, and that what should be
    refused still is (step 7).
-6. **Record** the line with its reason and the date.
+6. **Record** the line with its reason and the date. The record is the
+   agent's to write, in a session that can write where it is kept.
+   Where the change was prepared in a session on the vault and that
+   session cannot write there, the user opens one that can and pastes
+   a short request the agent gives; that session's agent writes the
+   entry. The user is not asked to write in the record themselves:
+   their hand is asked only for what the tool refuses the agent.
 
 A line is taken out by the same steps when its reason is gone.
 
