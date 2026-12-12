@@ -23,8 +23,9 @@ are references: partial, dated, never a requirement. The tool's own
 official documentation is the source of truth. It is a draft (November
 2026).
 
-**This folder holds text and templates only** — no settings file, no
-hook, nothing that runs. Opening it in your agent runs nothing.
+**Opening this folder in your agent runs nothing**: it holds text and
+templates — no settings file, no hook — and, under `tools/`, a program
+that does nothing until a user installs it on their machine by hand.
 
 ## When
 
@@ -90,6 +91,7 @@ what that vault needs. Otherwise:
 | `environments/` | the dated findings those routes rest on: Claude Code on macOS, Claude Code on native Windows (from the docs, and one run of a vault's procedure there), Codex, GitHub |
 | `model/` | the text of the templates for Claude Code: the user settings fragment, a rules file, a user memo; `windows/` for native Windows; `optional/` |
 | `vault-procedures.md` | for a vault's agent: how a vault writes its own procedure for its users so that it holds for any environment — what the vault states of its needs, how a user reaches the procedure, a later change, adding a git repository inside the vault |
+| `tools/` | apart from the guide: a program a user installs on their own machine, with its instructions. `wp-local/` — for a Mac with the Local app (localwp.com): an agent runs an allowed set of WP-CLI commands against a Local site, behind a guard |
 
 ## License
 
@@ -115,9 +117,11 @@ Codex など、道具も OS も問いません。何に気をつけ、何をユ�
 この記録、環境ごとのノート、雛形はいずれも参考で、正は各ツールの公式ド
 キュメントです。下書きの段階です（2026年11月）。
 
-**このフォルダにあるのは文章と雛形だけです。** 設定ファイルも、自動で実
-行されるもの（hook など）もありません。エージェントで開いても、何も実行
-されません。
+**このフォルダをエージェントで開いても、何も実行されません。** あるのは
+文章と雛形で、設定ファイルも、自動で実行されるもの（hook など）もありま
+せん。`tools/` にはプログラムがありますが、ユーザが自分の手でマシンに入
+れるまでは何もしません（手引きとは別のもので、各フォルダの `README.md`
+に説明があります）。
 
 ### いつ
 
