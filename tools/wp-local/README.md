@@ -212,8 +212,13 @@ the same way for every site):
 
 1. With `/usr/local/lib/wp-local` as the working directory
    (`eval-file` takes a file under the working directory alone):
-   `wp-local <site> eval-file wp-local-selftest.php`. The output has
-   to show all five:
+   `wp-local <site> eval-file wp-local-selftest.php`. A caller whose
+   own rules keep it from changing directory copies
+   `/usr/local/lib/wp-local/wp-local-selftest.php` into a folder
+   under its working directory, runs `eval-file` on the copy from
+   there, and deletes the copy: the guard that is tested is the
+   installed one either way, since the runner loads the guard beside
+   itself. The output has to show all five:
    - `http block on`
    - `cron spawn off`
    - `wp_mail    wp-local-guard.php`
